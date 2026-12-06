@@ -44,7 +44,7 @@ export default async function Inicio({ searchParams }: Props) {
         <Link className="boton" href="/entrar">Entrar</Link>
       </div>
       <a href="https://www.onetechrd.com/prezcio" rel="noopener" className="conoce">
-        <span><b>¿Todavía no eres cliente?</b><br /><span className="quieto pequeno">Conoce Prezcio: funciones, planes, descargas y prueba de 30 días.</span></span>
+        <span><b>¿Todavía no eres cliente?</b><br /><span className="quieto pequeno">Conoce Prezcio: funciones, planes, descargas y prueba de 15 días.</span></span>
         <span aria-hidden="true">→</span>
       </a>
     </EntradaMarco>

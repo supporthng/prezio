@@ -6,10 +6,12 @@ import { rutaSegura } from "@/lib/util";
 
 export const metadata = { title: "Crear cuenta" };
 
-type Props = { searchParams: Promise<{ error?: string; enviado?: string; siguiente?: string }> };
+type Props = { searchParams: Promise<{ error?: string; enviado?: string; siguiente?: string; nombre?: string; correo?: string }> };
 
 export default async function Registro({ searchParams }: Props) {
-  const { error, enviado, siguiente } = await searchParams;
+  const { error, enviado, siguiente, nombre, correo } = await searchParams;
+  // Vienen de «Registra tu Empresa» en onetechrd.com/prezcio
+  const pre = (v?: string, n = 80) => (typeof v === "string" ? v.slice(0, n) : undefined);
   const sig = rutaSegura(siguiente);
   if (enviado) {
     return (
@@ -42,11 +44,11 @@ export default async function Registro({ searchParams }: Props) {
         <input type="hidden" name="siguiente" value={sig} />
         <div className="campo">
           <label htmlFor="nombre">Tu nombre</label>
-          <input id="nombre" name="nombre" autoComplete="name" maxLength={80} required />
+          <input id="nombre" name="nombre" autoComplete="name" maxLength={80} required defaultValue={pre(nombre)} />
         </div>
         <div className="campo">
           <label htmlFor="correo">Correo</label>
-          <input id="correo" name="correo" type="email" autoComplete="email" required />
+          <input id="correo" name="correo" type="email" autoComplete="email" required defaultValue={pre(correo, 120)} />
         </div>
         <div className="campo">
           <label htmlFor="clave">Clave (mínimo 8 caracteres)</label>

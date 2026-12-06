@@ -1,4 +1,4 @@
-"""0011 + 0014: licencia PREZCIO-XXXX-XXXX-XXXX (las PREZIO-… de antes siguen sirviendo), prueba de 30 días, vencimiento y pagos."""
+"""0011 + 0014: licencia PREZCIO-XXXX-XXXX-XXXX (las PREZIO-… de antes siguen sirviendo), prueba de 15 días, vencimiento y pagos."""
 import json, os, re, sys, uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _comun import *   # noqa: F401,F403
@@ -27,19 +27,19 @@ ok(json.loads(valor(None, f"select public.licencia_info('{vieja}')"))["licencia"
 ok(valor(False, "select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.prosrc ~ '\\mPrezio\\M'") == "0",
    "ningún mensaje de la base dice «Prezio»")
 
-# ---------------------------------------------------------------- prueba de 30 días
+# ---------------------------------------------------------------- prueba de 15 días
 due = str(uuid.uuid4())
 valor(False, f"insert into auth.users (id, email) values ('{due}', public.correo_de_usuario('{N}', 'jefe'))")
 valor("pat", f"select public.plataforma_poner_dueno('{N}', '{due}', 'jefe')")
 def como_jefe(q):
     return c.sql(None, f"set role authenticated; select set_config('request.jwt.claim.sub', '{due}', false) \\g /dev/null\n{q}")
 est = json.loads(como_jefe(f"select public.negocio_licencia('{N}')")[1])
-ok(est["estado"] == "prueba" and est["dias"] in (30, 31) and est["licencia"] == L, f"nace en prueba con 30 días ({est['dias']})")
+ok(est["estado"] == "prueba" and est["dias"] in (15, 16) and est["licencia"] == L, f"nace en prueba con 15 días ({est['dias']})")
 ok(como_jefe(f"select public.puede('{N}', 'inventarios')")[1] == "t", "en prueba: puede trabajar")
 ok(not puede("beto", f"select public.negocio_licencia('{N}')"), "otro negocio no ve esta licencia")
 valor(False, f"update negocios set prueba_hasta = now() - interval '1 minute' where id = '{N}'")
 est = json.loads(como_jefe(f"select public.negocio_licencia('{N}')")[1])
-ok(est["estado"] == "vencida", "pasados los 30 días: vencida")
+ok(est["estado"] == "vencida", "pasados los 15 días: vencida")
 ok(como_jefe(f"select public.puede('{N}', 'inventarios')")[1] == "f", "vencida: el panel queda de solo lectura (exige el pago)")
 ok(valor(False, f"select public.negocio_suspendido('{N}')") == "t", "vencida: verificadores, celular y conector se detienen (igual que suspendido)")
 

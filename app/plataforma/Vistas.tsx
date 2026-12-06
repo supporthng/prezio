@@ -414,7 +414,7 @@ export function VistaPropuestas({ sitio, ajustes, planes = [] }: { sitio: string
   const mensaje = [
     `${saludo}. Te comparto la propuesta de *Prezcio*, los verificadores de precios de OneTech: tus clientes escanean y ven el precio correcto *al instante*, con tus ofertas en pantalla. ⚡`,
     "🏷️ Verificadores en tienda\n📱 Desde el celular del cliente\n🔄 Precios al día desde tu sistema\n🔥 Ofertas que venden solas\n📊 Reportes de lo que buscan",
-    "🎁 *Pruébalo 30 días GRATIS*",
+    "🎁 *Pruébalo 15 días GRATIS*",
     `▶️ Míralo en 1 min: ${video}\n📄 Propuesta: ${enlace}`,
     `¿Te agendo una demo esta semana? 🙌${firma}`,
   ].join("\n\n");
@@ -512,7 +512,7 @@ export function VistaIngresos({ i, moneda }: { i: Ingresos; moneda: string }) {
   );
 }
 
-const TEXTO_INSTAGRAM = "¿Tus clientes siguen preguntando «¿cuánto cuesta?» 🤔 Con Prezcio escanean y ven el precio al instante, con tus ofertas en pantalla. 30 días de prueba gratis 👉 prezcio.app\n\n#verificadordeprecios #supermercado #colmado #farmacia #ferreteria #RepublicaDominicana";
+const TEXTO_INSTAGRAM = "¿Tus clientes siguen preguntando «¿cuánto cuesta?» 🤔 Con Prezcio escanean y ven el precio al instante, con tus ofertas en pantalla. 15 días de prueba gratis 👉 prezcio.app\n\n#verificadordeprecios #supermercado #colmado #farmacia #ferreteria #RepublicaDominicana";
 
 /** Materiales de venta: propuesta, videos e imagen, listos para ver, descargar, copiar o mandar por WhatsApp. */
 function MaterialesVenta({ base }: { base: string }) {
@@ -586,7 +586,7 @@ function Cotizacion({ base, ajustes, planes, para, tel }: { base: string; ajuste
   if (ajustes.contacto_whatsapp) q.set("w", numeroWhatsApp(ajustes.contacto_whatsapp));
   if (ajustes.contacto_correo) q.set("e", ajustes.contacto_correo);
   const enlace = `${base}/cotizacion.html?${q.toString()}`;
-  const mensaje = `${para.trim() ? `Hola, ${para.trim()}` : "Hola"}. Aquí tienes la propuesta económica de Prezcio${p ? ` con el plan ${p.nombre}` : ""}, con el detalle de montos${itbis ? " e ITBIS" : ""}:\n${enlace}\n\nRecuerda que tienes 30 días de prueba sin costo antes del primer pago.`;
+  const mensaje = `${para.trim() ? `Hola, ${para.trim()}` : "Hola"}. Aquí tienes la propuesta económica de Prezcio${p ? ` con el plan ${p.nombre}` : ""}, con el detalle de montos${itbis ? " e ITBIS" : ""}:\n${enlace}\n\nRecuerda que tienes 15 días de prueba sin costo antes del primer pago.`;
   const numero = numeroWhatsApp(tel);
   return (
     <ul className="pl-lista una" style={{ marginTop: 16 }}>
