@@ -1010,3 +1010,4 @@ button.enlace { background: none; border: 0; padding: 0; color: inherit; text-de
 .conoce { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; padding: 14px 18px; border-radius: 14px; border: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 20%, transparent); text-decoration: none; color: inherit; }
 .conoce:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
 .pv-otro { margin-top: 18px; font-size: .92rem; } .pv-otro summary { cursor: pointer; text-decoration: underline; } .pv-otro form { margin-top: 10px; }
+.pv-aqui { margin: 6px 0 12px; }

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { supabaseNavegador } from "@/lib/supabase/browser";
 import { registrarOtroCelular } from "./actions";
 
-type Alta = { factorId: string; qr: string; secreto: string };
+type Alta = { factorId: string; qr: string; secreto: string; uri: string };
 
 /** Código de 6 dígitos. La primera vez muestra el QR para agregar la cuenta a la app de autenticación. */
 export function Verificar({ inscribir, correo, siguiente = "/plataforma" }: { inscribir: boolean; correo: string; siguiente?: string }) {
@@ -36,7 +36,7 @@ export function Verificar({ inscribir, correo, siguiente = "/plataforma" }: { in
       for (const x of f?.all ?? []) if (x.status !== "verified") await sb.auth.mfa.unenroll({ factorId: x.id });
       const { data, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: `Prezcio Plataforma ${Date.now()}`, issuer: "Prezcio" });
       if (error || !data) { setError("No se pudo preparar la verificación: " + (error?.message ?? "sin respuesta")); return; }
-      setAlta({ factorId: data.id, qr: data.totp.qr_code, secreto: data.totp.secret });
+      setAlta({ factorId: data.id, qr: data.totp.qr_code, secreto: data.totp.secret, uri: data.totp.uri });
     })();
   }, [inscribir]);
 
@@ -69,6 +69,9 @@ export function Verificar({ inscribir, correo, siguiente = "/plataforma" }: { in
           <div className="pv-qr">
             {alta ? <img src={alta.qr} alt="Código QR para la app de autenticación" width={180} height={180} /> : <span className="quieto">Preparando…</span>}
           </div>
+          {alta && (
+            <a className="boton secundario ancho pv-aqui" href={alta.uri}>📲 Estoy en este celular: agregar a mi app</a>
+          )}
           {alta && (
             <details className="pv-manual"><summary>¿No puedes escanear? Escribe la clave a mano</summary>
               <p className="quieto pequeno">Cuenta: {correo}</p><code>{alta.secreto.replace(/(.{4})/g, "$1 ").trim()}</code></details>
