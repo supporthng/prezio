@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { supabaseNavegador } from "@/lib/supabase/browser";
+import { registrarOtroCelular } from "./actions";
 
 type Alta = { factorId: string; qr: string; secreto: string };
 
@@ -12,6 +13,18 @@ export function Verificar({ inscribir, correo, siguiente = "/plataforma" }: { in
   const [error, setError] = useState("");
   const [trabajando, setTrabajando] = useState(false);
   const pedido = useRef(false);
+  const [frase, setFrase] = useState("");
+  const [errorFrase, setErrorFrase] = useState("");
+  const [cambiando, setCambiando] = useState(false);
+
+  async function otroCelular(e: React.FormEvent) {
+    e.preventDefault();
+    setErrorFrase(""); setCambiando(true);
+    const r = await registrarOtroCelular(frase).catch(() => ({ ok: false, error: "No se pudo comprobar. Intenta de nuevo." }));
+    setFrase("");
+    if (r.ok) { window.location.reload(); return; }
+    setCambiando(false); setErrorFrase(r.error ?? "No se pudo comprobar.");
+  }
 
   useEffect(() => {
     if (!inscribir || pedido.current) return;
@@ -74,6 +87,20 @@ export function Verificar({ inscribir, correo, siguiente = "/plataforma" }: { in
         </div>
         <button className="boton ancho" type="submit" disabled={trabajando || (inscribir && !alta)}>{trabajando ? "Verificando…" : "Verificar y entrar"}</button>
       </form>
+      {!inscribir && (
+        <details className="pv-otro">
+          <summary>¿Cambiaste de celular? Registrar este</summary>
+          <form onSubmit={otroCelular}>
+            <p className="quieto pequeno">Escribe tu frase de registro. Se quitará el celular anterior y te saldrá el código QR para este.</p>
+            {errorFrase && <p className="aviso error" role="alert">{errorFrase}</p>}
+            <div className="campo">
+              <label htmlFor="pv-frase">Frase de registro</label>
+              <input id="pv-frase" type="password" autoComplete="off" required value={frase} onChange={(e) => setFrase(e.target.value)} />
+            </div>
+            <button className="boton secundario ancho" type="submit" disabled={cambiando}>{cambiando ? "Comprobando…" : "Registrar este celular"}</button>
+          </form>
+        </details>
+      )}
     </section>
   );
 }
